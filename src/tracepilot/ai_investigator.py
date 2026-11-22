@@ -62,7 +62,15 @@ def review_incident(incident, evidence):
 
     api_key = os.getenv("OPENAI_API_KEY", "")
 
-    if (
+    provider = os.getenv(
+        "TRACEPILOT_AI_PROVIDER",
+        "openai",
+    ).strip().lower()
+
+    if provider not in {"openai", "ollama"}:
+        raise ValueError("Unsupported AI provider")
+
+    if provider == "openai" and (
         not api_key
         or api_key == "replace_with_your_api_key"
     ):
@@ -91,6 +99,15 @@ def review_incident(incident, evidence):
             evidence.get("read_error") or ""
         )[:300]
     }
+
+    if provider == "ollama":
+        from .ollama_investigator import review_with_ollama
+
+        return review_with_ollama(
+            safe_evidence,
+            AIReview,
+            SYSTEM_INSTRUCTIONS,
+        )
 
     client = OpenAI(
         api_key=api_key,
