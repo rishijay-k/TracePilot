@@ -4,9 +4,9 @@ This guide assumes macOS with zsh. The Python application and CI tests also run 
 
 ## Prerequisites
 
-- **Python 3.14** and pip. Verify with: \`python3.14 --version\`
-- **Git**. Verify with: \`git --version\`
-- **GitHub CLI** for private repository cloning: \`gh auth status\`
+- **Python 3.14** and pip. Verify with: `python3.14 --version`
+- **Git**. Verify with: `git --version`
+- **GitHub CLI** for private repository cloning: `gh auth status`
 - **Ollama** with **gemma3:4b**, but only for live local AI. The ordinary unit tests and rule-based workflow do not require the model.
 - Sufficient local disk space for Python packages and, optionally, the Ollama model.
 
@@ -132,7 +132,7 @@ Explore the six views in [Demonstration](DEMO.md). The Review Queue writes demo 
 - **STALE_WORKFLOW** — run the broken-source orchestrator again immediately before the bridge.
 - **No incident available** — confirm that the broken input has actually generated a failed monitor run.
 - **No module named ...** — ensure the project venv is active and dependencies were installed.
-- **Streamlit address already in use** — specify another port with \`streamlit run dashboard.py --server.port 8502\`.
+- **Streamlit address already in use** — specify another port with `streamlit run dashboard.py --server.port 8502`.
 - **GitHub CI failure** — inspect the failed job in **Actions → TracePilot CI**; CI does not start a real Ollama service.
 
 See [Operations](OPERATIONS.md) for more detailed diagnostics and [Security](SECURITY.md) before considering real data.
