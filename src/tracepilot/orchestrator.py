@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .investigator import ROOT, investigate
 from .monitor import check_pipeline
+from .operational_log import record_workflow_event
 from .incident_store import import_incidents, list_incidents
 from .repair_planner import (
     RAW_DIR,
@@ -292,6 +293,20 @@ def run_workflow(
         write_json(output, report)
 
         report["report_path"] = str(output)
+
+        # Record a sanitized final workflow event.
+        try:
+            record_workflow_event(
+                run_dir / "workflow_events.jsonl",
+                run_id,
+                report["status"],
+                error=report.get("error"),
+            )
+        except OSError:
+            print(
+                "WARNING: Operational event log "
+                "could not be written."
+            )
 
     return report
 
